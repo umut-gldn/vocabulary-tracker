@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelime Öğrenme</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-3xl font-bold mb-8 text-center">
+        Kelime Öğrenme Uygulaması
+      </h1>
+
+      <div class="mb-4">
+        <form action="{{ url_for('search') }}" method="get">
+          <input
+            type="text"
+            name="query"
+            placeholder="Kelime ara..."
+            class="border p-2 rounded w-full"
+            required
+          />
+          <button
+            type="submit"
+            class="bg-blue-500 text-white px-4 py-2 rounded mt-2"
+          >
+            Ara
+          </button>
+        </form>
+      </div>
+
+      <div class="mb-4">
+        <h2 class="text-xl font-semibold mb-4">
+          Arama Sonuçları ({{ not_learned|length + learned|length }})
+        </h2>
+        <a
+          href="{{ url_for('index') }}"
+          class="bg-gray-500 text-white px-4 py-2 rounded mb-4 inline-block"
+          >Ana Sayfaya Dön</a
+        >
+      </div>
+
+      <div class="flex space-x-4">
+        <!-- Öğrenilmemiş Kelimeler -->
+        <div class="bg-white p-6 rounded-lg shadow w-1/2">
+          <h2 class="text-xl font-semibold mb-4 text-red-600">
+            Öğrenilmemiş Kelimeler ({{ not_learned|length }})
+          </h2>
+          <div class="space-y-3">
+            {% if not_learned %} {% for id, word, url in not_learned %}
+            <div
+              class="flex items-center justify-between p-3 bg-gray-50 rounded"
+            >
+              <div>
+                <span class="font-medium">{{ word }}</span>
+                <a
+                  href="{{ url }}"
+                  target="_blank"
+                  class="text-blue-500 text-sm ml-2"
+                  >📚 Sözlük</a
+                >
+              </div>
+              <a
+                href="{{ url_for('mark_learned', word_id=id) }}"
+                class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600"
+                >Öğrendim</a
+              >
+            </div>
+            {% endfor %} {% else %}
+            <p class="text-gray-500">Öğrenilmemiş kelime yok.</p>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Öğrenilmiş Kelimeler -->
+        <div class="bg-white p-6 rounded-lg shadow w-1/2">
+          <h2 class="text-xl font-semibold mb-4 text-green-600">
+            Öğrenilmiş Kelimeler ({{ learned|length }})
+          </h2>
+          <div class="space-y-3">
+            {% if learned %} {% for id, word, url, learned_date in learned %}
+            <div
+              class="flex items-center justify-between p-3 bg-gray-50 rounded"
+            >
+              <div>
+                <span class="font-medium">{{ word }}</span>
+                <a
+                  href="{{ url }}"
+                  target="_blank"
+                  class="text-blue-500 text-sm ml-2"
+                  >📚 Sözlük</a
+                >
+                <div class="text-xs text-gray-500">{{ learned_date }}</div>
+              </div>
+              <a
+                href="{{ url_for('mark_not_learned', word_id=id) }}"
+                class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600"
+                >Unutmuşum</a
+              >
+            </div>
+            {% endfor %} {% else %}
+            <p class="text-gray-500">Öğrenilmiş kelime yok.</p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

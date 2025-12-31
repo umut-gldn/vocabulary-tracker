@@ -1,0 +1,14 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+
+# Virtual envs
+.venv/
+venv/
+
+# Local database/data
+vocabulary.db
+
+# OS files
+.DS_Store
+Thumbs.db

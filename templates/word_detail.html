@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ word[0] }} - Kelime Detayı</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-100 p-8">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-3xl font-bold mb-4">{{ word[0] }}</h1>
+      <p>
+        <strong>URL:</strong>
+        <a href="{{ word[1] }}" target="_blank" class="text-blue-500"
+          >{{ word[1] }}</a
+        >
+      </p>
+      <p>
+        <strong>Öğrenilme Tarihi:</strong> {{ word[2] if word[2] else 'Henüz
+        öğrenilmedi' }}
+      </p>
+      <a
+        href="{{ url_for('index') }}"
+        class="mt-4 inline-block bg-gray-500 text-white px-4 py-2 rounded"
+        >Geri Dön</a
+      >
+    </div>
+  </body>
+</html>
